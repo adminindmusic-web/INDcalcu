@@ -725,7 +725,8 @@ refresh();
     onAuthStateChanged,
     signOut,
     GoogleAuthProvider,
-    signInWithRedirect
+    signInWithRedirect,
+    getRedirectResult
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore,
@@ -781,12 +782,22 @@ refresh();
     }
   });
 
-  onAuthStateChanged(auth, (user) => {
-    if (!user) return;
+  function showLampIntroAfterLogin() {
     loginMessage.hidden = true;
+    lampIntro.classList.remove('is-on', 'is-leaving');
+    lampLoading.setAttribute('aria-hidden', 'true');
+    lampPull.disabled = false;
+    document.body.classList.add('intro-active');
+    pageShell.setAttribute('aria-hidden', 'true');
     authScreen.classList.add('is-leaving');
     window.setTimeout(() => document.body.classList.remove('auth-active'), 450);
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) showLampIntroAfterLogin();
   });
+
+  getRedirectResult(auth).catch(showAuthError);
 </script>
 <!-- ================= AKHIR KODE FIREBASE ================= -->
 </body>
