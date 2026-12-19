@@ -743,7 +743,7 @@ refresh();
   </script>
 <!-- ================= MULAI KODE FIREBASE ================= -->
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { initializeApp } from "https://gstatic.com";
   import {
     getAuth,
     onAuthStateChanged,
@@ -752,21 +752,21 @@ refresh();
     signOut,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword
-  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  } from "https://gstatic.com";
   import {
     getFirestore,
     collection,
     addDoc,
     getDocs
-  } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  } from "https://gstatic.com";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAPz28P3tteMoXY9sqD9sHrMdLwwSKcIzo",
-  authDomain: "indcalcu.firebaseapp.com",
-  projectId: "indcalcu",
-  storageBucket: "indcalcu.firebasestorage.app",
-  messagingSenderId: "555372021534",
-  appId: "1:555372021534:web:4d90f00dc19daa255e2b0f",
+    authDomain: "https://firebaseapp.com",
+    projectId: "indcalcu",
+    storageBucket: "indcalcu.firebasestorage.app",
+    messagingSenderId: "555372021534",
+    appId: "1:555372021534:web:4d90f00dc19daa255e2b0f",
   };
 
   const app = initializeApp(firebaseConfig);
@@ -787,16 +787,26 @@ refresh();
     masuk: (email, password) => signInWithEmailAndPassword(auth, email, password)
   };
 
-  googleButton.addEventListener('click', async () => {
+  googleButton?.addEventListener('click', async () => {
     googleButton.disabled = true;
-    googleMessage.textContent = '';
+    if (googleMessage) googleMessage.textContent = '';
     try {
       const result = await signInWithPopup(auth, googleProvider);
-      window.handleGoogleLogin?.(result.user);
+      if (typeof window.handleGoogleLogin === 'function') {
+        window.handleGoogleLogin(result.user);
+      } else if (googleMessage) {
+        googleMessage.textContent = `Berhasil masuk sebagai ${result.user.email}`;
+      }
     } catch (error) {
-      googleMessage.textContent = error.code === 'auth/popup-closed-by-user'
-        ? 'Jendela masuk Google ditutup sebelum selesai.'
-        : 'Gagal masuk dengan Google. Periksa pengaturan Firebase Authentication.';
+      if (googleMessage) {
+        if (error.code === 'auth/popup-closed-by-user') {
+          googleMessage.textContent = 'Jendela masuk Google ditutup sebelum selesai.';
+        } else if (error.code === 'auth/unauthorized-domain') {
+          googleMessage.textContent = `Domain "${location.hostname}" belum ditambahkan di Firebase Authorized domains.`;
+        } else {
+          googleMessage.textContent = `Gagal masuk dengan Google (${error.code}).`;
+        }
+      }
     } finally {
       googleButton.disabled = false;
     }
