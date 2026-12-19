@@ -92,7 +92,7 @@ body.intro-active .page-shell { visibility: hidden; opacity: 0; transform: trans
 .pull-knot-detail { fill: #6d572d; }
 .lamp-pull { position: absolute; top: 54%; left: 44%; width: 34%; height: 31%; padding: 0; border: 0; border-radius: 24px; background: transparent; cursor: pointer; touch-action: manipulation; }
 .lamp-pull:focus-visible { outline: 2px solid #f1d275; outline-offset: 3px; }
-.cancel-entry { position: absolute; z-index: 2; bottom: 2%; left: 50%; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 190px; min-height: 48px; padding: 0 18px; transform: translateX(-50%); border: 1px solid rgba(255, 110, 125, .8); border-radius: 14px; color: #fff; background: linear-gradient(145deg, #e84656, #b91e36); box-shadow: 0 8px 22px rgba(190, 25, 50, .25); font-size: 13px; font-weight: 800; cursor: pointer; transition: filter .15s ease, transform .15s ease; }
+.cancel-entry { position: absolute; z-index: 2; bottom: -10%; left: 50%; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 190px; min-height: 48px; padding: 0 18px; transform: translateX(-50%); border: 1px solid rgba(255, 110, 125, .8); border-radius: 14px; color: #fff; background: linear-gradient(145deg, #e84656, #b91e36); box-shadow: 0 8px 22px rgba(190, 25, 50, .25); font-size: 13px; font-weight: 800; cursor: pointer; transition: filter .15s ease, transform .15s ease; }
 .cancel-entry:hover { filter: brightness(1.12); transform: translateX(-50%) translateY(-2px); }
 .cancel-entry:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .cancel-entry svg { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -136,7 +136,10 @@ button { font: inherit; }
   margin: 0 6px 22px;
   color: #9ba6bd;
 }
-.brand { display: flex; align-items: center; gap: 9px; color: #f3f5ff; font-size: 15px; font-weight: 800; letter-spacing: .14em; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 9px; padding: 0; border: 0; color: #f3f5ff; background: transparent; font-size: 15px; font-weight: 800; letter-spacing: .14em; text-decoration: none; cursor: pointer; }
+.brand-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.brand-copy small { color: #76819b; font-size: 6px; font-style: italic; font-weight: 500; letter-spacing: .02em; line-height: 1; }
+.brand:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; border-radius: 8px; }
 .brand-mark { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; }
 .brand-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .logo-face { fill: #1768d1; stroke: #30343b; stroke-width: 1.5; }
@@ -156,6 +159,10 @@ body:not(.intro-active) .logout-control { opacity: 1; visibility: visible; point
 .logout-icon { width: 32px; height: 32px; display: block; }
 .logout-icon path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .logout-label { font-size: 10px; line-height: 1; letter-spacing: .04em; }
+.logout-control:disabled { color: #858b98; cursor: not-allowed; }
+body:not(.intro-active) .logout-control:disabled { opacity: .65; }
+.logout-notice { position: fixed; z-index: 30; top: 50%; left: 50%; padding: 15px 24px; transform: translate(-50%, calc(-50% + 8px)); border: 1px solid rgba(225, 145, 255, .55); border-radius: 16px; color: #fff; background: linear-gradient(135deg, rgba(155, 69, 177, .96), rgba(202, 76, 151, .96)); box-shadow: 0 12px 40px rgba(154, 57, 164, .35); font-size: 14px; font-weight: 800; letter-spacing: .04em; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+.logout-notice.is-visible { transform: translate(-50%, -50%); opacity: 1; visibility: visible; }
 
 
 .calculator {
@@ -297,7 +304,7 @@ body:not(.intro-active) .logout-control { opacity: 1; visibility: visible; point
   </section>
   <main class="page-shell" aria-hidden="true">
     <header class="topbar">
-      <div class="brand" aria-label="INDcalcu">
+      <button class="brand" id="logoutToggle" type="button" aria-label="Nonaktifkan tombol logout" aria-pressed="false">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" role="presentation">
             <circle class="logo-face" cx="32" cy="32" r="29" />
@@ -307,8 +314,8 @@ body:not(.intro-active) .logout-control { opacity: 1; visibility: visible; point
             <circle class="logo-pupil" cx="39" cy="32" r="2.2" />
           </svg>
         </span>
-        <span>INDcalcu</span>
-      </div>
+        <span class="brand-copy"><span>INDcalcu</span><small>tombol aktif/nonaktif logout</small></span>
+      </button>
       <span class="topbar-label">SCIENTIFIC CALCULATOR</span>
       <span class="status"><span class="status-dot"></span> SIAP DIGUNAKAN</span>
     </header>
@@ -394,6 +401,7 @@ body:not(.intro-active) .logout-control { opacity: 1; visibility: visible; point
     </section>
     <div class="ambient-note"><span class="note-line"></span> Presisi untuk setiap perhitungan <span class="note-line"></span></div>
   </main>
+  <div class="logout-notice" id="logoutNotice" role="status" aria-live="polite" aria-hidden="true"></div>
   <button class="logout-control" id="logoutButton" type="button" aria-label="Logout dan kembali ke halaman awal" aria-hidden="true" tabindex="-1">
     <svg class="logout-icon" viewBox="0 0 32 32" aria-hidden="true">
       <path d="M13 6H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h6M18 10l6 6-6 6M24 16H12" />
@@ -417,12 +425,16 @@ const cancelEntry = document.getElementById('cancelEntry');
 const lampLoading = document.getElementById('lampLoading');
 const pageShell = document.querySelector('.page-shell');
 const logoutButton = document.getElementById('logoutButton');
+const logoutToggle = document.getElementById('logoutToggle');
+const logoutNotice = document.getElementById('logoutNotice');
 
 let expression = '';
 let angleMode = 'DEG';
 let justEvaluated = false;
 let memoryValue = null;
 let lastAnswer = 0;
+let logoutDisabled = false;
+let logoutNoticeTimer;
 
 function formatResult(value) {
   if (!Number.isFinite(value)) throw new Error('Hasil tidak valid');
@@ -665,6 +677,21 @@ lampPull.addEventListener('click', () => {
     pageShell.setAttribute('aria-hidden', 'false');
     logoutButton.setAttribute('aria-hidden', 'false');
     logoutButton.removeAttribute('tabindex');
+  }, 2000);
+});
+
+logoutToggle.addEventListener('click', () => {
+  logoutDisabled = !logoutDisabled;
+  logoutButton.disabled = logoutDisabled;
+  logoutToggle.setAttribute('aria-pressed', String(logoutDisabled));
+  logoutToggle.setAttribute('aria-label', logoutDisabled ? 'Aktifkan tombol logout' : 'Nonaktifkan tombol logout');
+  logoutNotice.textContent = logoutDisabled ? 'logout disable' : 'logout enable';
+  logoutNotice.classList.add('is-visible');
+  logoutNotice.setAttribute('aria-hidden', 'false');
+  window.clearTimeout(logoutNoticeTimer);
+  logoutNoticeTimer = window.setTimeout(() => {
+    logoutNotice.classList.remove('is-visible');
+    logoutNotice.setAttribute('aria-hidden', 'true');
   }, 2000);
 });
 
