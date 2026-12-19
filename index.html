@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
 * {
   box-sizing: border-box;
@@ -57,8 +56,17 @@ body.auth-active { overflow: hidden; }
 .auth-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 34px; color: #f3f5ff; font-size: 19px; font-weight: 800; letter-spacing: .12em; }
 .auth-brand .brand-mark { width: 42px; height: 42px; flex-basis: 42px; }
 .auth-card h1 { margin: 0 0 24px; color: var(--text); font-size: clamp(25px, 7vw, 32px); letter-spacing: -.04em; }
-.auth-card .google-login { min-height: 46px; padding: 0 18px; font-size: 13px; }
-.auth-card .google-mark { width: 18px; height: 18px; flex-basis: 18px; }
+.auth-form { display: grid; gap: 12px; }
+.auth-form input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 11px; color: var(--text); background: rgba(255, 255, 255, .07); font: inherit; font-size: 13px; }
+.auth-form input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.auth-submit, .auth-register, .auth-google { min-height: 44px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.auth-submit { border: 1px solid rgba(95, 236, 255, .75); color: #071522; background: linear-gradient(145deg, #59e8ed, #14a9df); }
+.auth-register { border: 1px solid rgba(255, 255, 255, .18); color: #f2f5ff; background: rgba(255, 255, 255, .07); }
+.auth-google { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid #dadce0; color: #3c4043; background: #fff; }
+.auth-google:hover { background: #f7f8f8; }
+.auth-register:hover { background: rgba(255, 255, 255, .13); }
+.auth-google svg { width: 17px; height: 17px; }
+.auth-submit:disabled, .auth-register:disabled, .auth-google:disabled { opacity: .6; cursor: wait; }
 .auth-card .login-message { position: static; margin: 16px 0 0; }
 
 .page-shell { opacity: 1; transform: translateY(0); transition: opacity .75s cubic-bezier(.22, 1, .36, 1), transform .75s cubic-bezier(.22, 1, .36, 1); }
@@ -227,10 +235,16 @@ button { font: inherit; }
         <span>INDapp</span>
       </div>
       <h1>Selamat datang!</h1>
-      <button class="google-login" id="googleLogin" type="button">
-        <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/><path fill="#FF3D00" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2A20 20 0 0 0 24 44z"/><path fill="#4CAF50" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.8a20 20 0 0 0 0 18z"/><path fill="#1976D2" d="M24 12c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 5.8 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.2C14.2 15.6 18.7 12 24 12z"/></svg>
-        <span id="googleLoginLabel">Login dengan Google</span>
-      </button>
+      <form class="auth-form" id="authForm">
+        <input id="authEmail" type="email" autocomplete="email" placeholder="Alamat email" aria-label="Alamat email" required>
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Kata sandi" aria-label="Kata sandi" minlength="6" required>
+        <button class="auth-submit" id="loginButton" type="submit">Masuk</button>
+        <button class="auth-google" id="googleLoginButton" type="button">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4V15H5.8a20 20 0 0 0 0 17.9l6.8-5.2z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.3c1.6-4.8 6.1-8.2 11.4-8.2z"/></svg>
+          Masuk dengan Google
+        </button>
+        <button class="auth-register" id="registerButton" type="button">Buat akun baru</button>
+      </form>
       <p class="login-message" id="loginMessage" role="status" aria-live="polite" hidden></p>
     </div>
   </section>
@@ -399,13 +413,8 @@ const lampPull = document.getElementById('lampPull');
 const lampLoading = document.getElementById('lampLoading');
 const pageShell = document.querySelector('.page-shell');
 const brandLink = document.querySelector('.brand');
-const googleLogin = document.getElementById('googleLogin');
-const googleLoginLabel = document.getElementById('googleLoginLabel');
 const loginMessage = document.getElementById('loginMessage');
 
-// Set this to the OAuth Client ID for your Google web application.
-const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
-let googleIdentityReady = false;
 
 let expression = '';
 let angleMode = 'DEG';
@@ -635,35 +644,6 @@ function showLoginMessage(message) {
   showLoginMessage.timeoutId = window.setTimeout(() => { loginMessage.hidden = true; }, 5000);
 }
 
-googleLogin.addEventListener('click', () => {
-  if (GOOGLE_CLIENT_ID.startsWith('YOUR_')) {
-    showLoginMessage('Login Google belum dikonfigurasi. Isi GOOGLE_CLIENT_ID dengan OAuth Client ID aplikasi Anda.');
-    return;
-  }
-  if (!window.google?.accounts?.id) {
-    showLoginMessage('Layanan Google belum siap. Periksa koneksi lalu coba lagi.');
-    return;
-  }
-  if (!googleIdentityReady) {
-    window.google.accounts.id.initialize({
-      client_id: GOOGLE_CLIENT_ID,
-      callback: () => {
-        googleLoginLabel.textContent = 'Google terhubung';
-        googleLogin.setAttribute('aria-label', 'Login Google berhasil');
-        loginMessage.hidden = true;
-        authScreen.classList.add('is-leaving');
-        window.setTimeout(() => document.body.classList.remove('auth-active'), 450);
-      }
-    });
-    googleIdentityReady = true;
-  }
-  window.google.accounts.id.prompt((notification) => {
-    if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-      showLoginMessage('Login Google tidak dapat dibuka. Pastikan domain sudah terdaftar pada konfigurasi OAuth.');
-    }
-  });
-});
-
 lampPull.addEventListener('click', () => {
   if (lampIntro.classList.contains('is-on')) return;
   lampPull.disabled = true;
@@ -743,26 +723,26 @@ refresh();
   </script>
 <!-- ================= MULAI KODE FIREBASE ================= -->
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
     getAuth,
     onAuthStateChanged,
-    GoogleAuthProvider,
-    signInWithPopup,
     signOut,
+    GoogleAuthProvider,
+    signInWithRedirect,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword
-  } from "https://gstatic.com";
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import {
     getFirestore,
     collection,
     addDoc,
     getDocs
-  } from "https://gstatic.com";
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAPz28P3tteMoXY9sqD9sHrMdLwwSKcIzo",
-    authDomain: "https://firebaseapp.com",
+    authDomain: "indcalcu.firebaseapp.com",
     projectId: "indcalcu",
     storageBucket: "indcalcu.firebasestorage.app",
     messagingSenderId: "555372021534",
@@ -772,9 +752,13 @@ refresh();
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-  const googleProvider = new GoogleAuthProvider();
-  const googleButton = document.getElementById('googleLogin');
-  const googleMessage = document.getElementById('loginFeedback');
+  const authForm = document.getElementById('authForm');
+  const emailInput = document.getElementById('authEmail');
+  const passwordInput = document.getElementById('authPassword');
+  const loginButton = document.getElementById('loginButton');
+  const registerButton = document.getElementById('registerButton');
+  const googleLoginButton = document.getElementById('googleLoginButton');
+  const loginMessage = document.getElementById('loginMessage');
 
   window.firebaseApp = {
     auth,
@@ -787,33 +771,63 @@ refresh();
     masuk: (email, password) => signInWithEmailAndPassword(auth, email, password)
   };
 
-  googleButton?.addEventListener('click', async () => {
-    googleButton.disabled = true;
-    if (googleMessage) googleMessage.textContent = '';
+  function showAuthError(error) {
+    const messages = {
+      'auth/invalid-credential': 'Email atau kata sandi salah.',
+      'auth/email-already-in-use': 'Email ini sudah terdaftar. Silakan masuk.',
+      'auth/weak-password': 'Kata sandi minimal 6 karakter.',
+      'auth/invalid-email': 'Format email tidak valid.',
+      'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.',
+      'auth/popup-closed-by-user': 'Jendela login Google ditutup sebelum selesai.',
+      'auth/popup-blocked': 'Popup login diblokir browser. Izinkan popup lalu coba lagi.',
+      'auth/unauthorized-domain': `Domain "${location.hostname}" belum ditambahkan di Firebase Authorized domains.`
+    };
+    loginMessage.textContent = messages[error.code] || `Tidak dapat memproses akun (${error.code || 'kesalahan'}).`;
+    loginMessage.hidden = false;
+  }
+
+  async function submitCredentials(createAccount) {
+    if (!authForm.reportValidity()) return;
+    loginMessage.hidden = true;
+    loginButton.disabled = true;
+    registerButton.disabled = true;
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      if (typeof window.handleGoogleLogin === 'function') {
-        window.handleGoogleLogin(result.user);
-      } else if (googleMessage) {
-        googleMessage.textContent = `Berhasil masuk sebagai ${result.user.email}`;
-      }
+      const action = createAccount ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
+      await action(auth, emailInput.value.trim(), passwordInput.value);
     } catch (error) {
-      if (googleMessage) {
-        if (error.code === 'auth/popup-closed-by-user') {
-          googleMessage.textContent = 'Jendela masuk Google ditutup sebelum selesai.';
-        } else if (error.code === 'auth/unauthorized-domain') {
-          googleMessage.textContent = `Domain "${location.hostname}" belum ditambahkan di Firebase Authorized domains.`;
-        } else {
-          googleMessage.textContent = `Gagal masuk dengan Google (${error.code}).`;
-        }
-      }
+      showAuthError(error);
     } finally {
-      googleButton.disabled = false;
+      loginButton.disabled = false;
+      registerButton.disabled = false;
+    }
+  }
+
+  authForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitCredentials(false);
+  });
+  registerButton.addEventListener('click', () => submitCredentials(true));
+  googleLoginButton.addEventListener('click', async () => {
+    loginMessage.hidden = true;
+    loginButton.disabled = true;
+    registerButton.disabled = true;
+    googleLoginButton.disabled = true;
+    try {
+      await signInWithRedirect(auth, new GoogleAuthProvider());
+    } catch (error) {
+      showAuthError(error);
+    } finally {
+      loginButton.disabled = false;
+      registerButton.disabled = false;
+      googleLoginButton.disabled = false;
     }
   });
 
-  document.addEventListener('indmusic:logout', () => {
-    signOut(auth).catch(() => {});
+  onAuthStateChanged(auth, (user) => {
+    if (!user) return;
+    loginMessage.hidden = true;
+    authScreen.classList.add('is-leaving');
+    window.setTimeout(() => document.body.classList.remove('auth-active'), 450);
   });
 </script>
 <!-- ================= AKHIR KODE FIREBASE ================= -->
