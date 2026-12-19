@@ -37,37 +37,28 @@ body {
 }
 
 body.intro-active { overflow: hidden; }
-body.auth-active { overflow: hidden; }
 
-.auth-screen {
+.welcome-screen {
   position: fixed;
   z-index: 20;
   inset: 0;
   display: grid;
   place-items: center;
   padding: 24px;
-  background: radial-gradient(ellipse at 50% 42%, rgba(28, 46, 67, .92), rgba(8, 13, 25, .98) 68%), var(--bg);
+  background: radial-gradient(ellipse at 50% 40%, #17243a 0, #0b1120 45%, #080d19 100%);
   opacity: 1;
-  visibility: visible;
-  transition: opacity .45s ease, visibility .45s ease;
+  transition: opacity .65s ease, visibility .65s ease;
 }
-.auth-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
-.auth-card { width: min(100%, 360px); text-align: center; }
-.auth-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 34px; color: #f3f5ff; font-size: 19px; font-weight: 800; letter-spacing: .12em; }
-.auth-brand .brand-mark { width: 42px; height: 42px; flex-basis: 42px; }
-.auth-card h1 { margin: 0 0 24px; color: var(--text); font-size: clamp(25px, 7vw, 32px); letter-spacing: -.04em; }
-.auth-form { display: grid; gap: 12px; }
-.auth-form input { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 11px; color: var(--text); background: rgba(255, 255, 255, .07); font: inherit; font-size: 13px; }
-.auth-form input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-.auth-submit, .auth-register, .auth-google { min-height: 44px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
-.auth-submit { border: 1px solid rgba(95, 236, 255, .75); color: #071522; background: linear-gradient(145deg, #59e8ed, #14a9df); }
-.auth-register { border: 1px solid rgba(255, 255, 255, .18); color: #f2f5ff; background: rgba(255, 255, 255, .07); }
-.auth-google { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid #dadce0; color: #3c4043; background: #fff; }
-.auth-google:hover { background: #f7f8f8; }
-.auth-register:hover { background: rgba(255, 255, 255, .13); }
-.auth-google svg { width: 17px; height: 17px; }
-.auth-submit:disabled, .auth-register:disabled, .auth-google:disabled { opacity: .6; cursor: wait; }
-.auth-card .login-message { position: static; margin: 16px 0 0; }
+.welcome-screen.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+.welcome-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.welcome-logo { display: grid; width: 92px; height: 92px; place-items: center; margin-bottom: 18px; }
+.welcome-logo svg { width: 100%; height: 100%; }
+.welcome-name { margin: 0; color: #f3f6ff; font-size: 40px; font-weight: 800; letter-spacing: .02em; }
+.welcome-name span { color: inherit; font-size: .62em; letter-spacing: 0; }
+.welcome-caption { margin: 10px 0 30px; color: #8b98b2; font-size: 13px; letter-spacing: .05em; }
+.enter-app { min-width: 210px; min-height: 58px; padding: 0 28px; border: 1px solid rgba(95, 236, 255, .75); border-radius: 16px; color: #071522; background: linear-gradient(145deg, #59e8ed, #14a9df); box-shadow: 0 0 25px rgba(0, 194, 234, .22); font-size: 15px; font-weight: 800; cursor: pointer; transition: transform .15s ease, filter .15s ease; }
+.enter-app:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.enter-app:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 .page-shell { opacity: 1; transform: translateY(0); transition: opacity .75s cubic-bezier(.22, 1, .36, 1), transform .75s cubic-bezier(.22, 1, .36, 1); }
 body.intro-active .page-shell { visibility: hidden; opacity: 0; transform: translateY(18px) scale(.985); pointer-events: none; }
@@ -219,29 +210,21 @@ button { font: inherit; }
 }
   </style>
 </head>
-<body class="auth-active intro-active">
-  <section class="auth-screen" id="authScreen" aria-label="Login INDapp dengan Google">
-    <div class="auth-card">
-      <div class="auth-brand" aria-label="INDapp">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" role="presentation">
-            <circle class="logo-face" cx="32" cy="32" r="29" />
-            <circle class="logo-eye" cx="25" cy="32" r="6" />
-            <circle class="logo-eye" cx="39" cy="32" r="6" />
-            <circle class="logo-pupil" cx="25" cy="32" r="2.5" />
-            <circle class="logo-pupil" cx="39" cy="32" r="2.5" />
-          </svg>
-        </span>
-        <span>INDapp</span>
+<body class="intro-active">
+  <section class="welcome-screen" id="welcomeScreen" aria-label="Selamat datang di INDAPP">
+    <div class="welcome-content">
+      <div class="welcome-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="presentation">
+          <circle class="logo-face" cx="32" cy="32" r="29" />
+          <circle class="logo-eye" cx="25" cy="32" r="6" />
+          <circle class="logo-eye" cx="39" cy="32" r="6" />
+          <circle class="logo-pupil" cx="25" cy="32" r="2.5" />
+          <circle class="logo-pupil" cx="39" cy="32" r="2.5" />
+        </svg>
       </div>
-      <h1>Selamat datang!</h1>
-      <div class="auth-form">
-        <button class="auth-google" id="googleLoginButton" type="button">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.7a12 12 0 0 1 0-7.4V15H5.8a20 20 0 0 0 0 17.9l6.8-5.2z"/><path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.8 15l6.8 5.3c1.6-4.8 6.1-8.2 11.4-8.2z"/></svg>
-          Masuk dengan Google
-        </button>
-      </div>
-      <p class="login-message" id="loginMessage" role="status" aria-live="polite" hidden></p>
+      <h1 class="welcome-name">IND<span>app</span></h1>
+      <p class="welcome-caption">Kalkulator ilmiah, siap membantu.</p>
+      <button class="enter-app" id="enterApp" type="button">Masuk App</button>
     </div>
   </section>
   <section class="lamp-intro" id="lampIntro" aria-label="Nyalakan kalkulator dengan menarik tali lampu">
@@ -402,15 +385,15 @@ const angleToggle = document.getElementById('angleToggle');
 const angleModeLabel = document.getElementById('angleMode');
 const memoryIndicator = document.getElementById('memoryIndicator');
 const logoMark = document.querySelector('.brand-mark');
+const welcomeLogoMark = document.querySelector('.welcome-logo');
 const logoPupils = document.querySelectorAll('.logo-pupil');
-const authScreen = document.getElementById('authScreen');
 const lampIntro = document.getElementById('lampIntro');
+const welcomeScreen = document.getElementById('welcomeScreen');
+const enterApp = document.getElementById('enterApp');
 const lampPull = document.getElementById('lampPull');
 const lampLoading = document.getElementById('lampLoading');
 const pageShell = document.querySelector('.page-shell');
 const brandLink = document.querySelector('.brand');
-const loginMessage = document.getElementById('loginMessage');
-
 
 let expression = '';
 let angleMode = 'DEG';
@@ -633,12 +616,10 @@ document.querySelectorAll('[data-action]').forEach((button) => {
   button.addEventListener('click', () => handleAction(button.dataset.action));
 });
 
-function showLoginMessage(message) {
-  loginMessage.textContent = message;
-  loginMessage.hidden = false;
-  window.clearTimeout(showLoginMessage.timeoutId);
-  showLoginMessage.timeoutId = window.setTimeout(() => { loginMessage.hidden = true; }, 5000);
-}
+enterApp.addEventListener('click', () => {
+  welcomeScreen.classList.add('is-leaving');
+  window.setTimeout(() => welcomeScreen.remove(), 650);
+});
 
 lampPull.addEventListener('click', () => {
   if (lampIntro.classList.contains('is-on')) return;
@@ -698,7 +679,10 @@ function animatePupils() {
 }
 
 function movePupilsToward(pointerX, pointerY) {
-  const bounds = logoMark.getBoundingClientRect();
+  const activeLogo = welcomeScreen.isConnected && !welcomeScreen.classList.contains('is-leaving')
+    ? welcomeLogoMark
+    : logoMark;
+  const bounds = activeLogo.getBoundingClientRect();
   const dx = pointerX - (bounds.left + bounds.width / 2);
   const dy = pointerY - (bounds.top + bounds.height / 2);
   const distance = Math.hypot(dx, dy) || 1;
@@ -710,95 +694,15 @@ function movePupilsToward(pointerX, pointerY) {
 }
 
 window.addEventListener('pointermove', (event) => movePupilsToward(event.clientX, event.clientY));
-window.addEventListener('pointerleave', () => movePupilsToward(
-  logoMark.getBoundingClientRect().left + logoMark.getBoundingClientRect().width / 2,
-  logoMark.getBoundingClientRect().top + logoMark.getBoundingClientRect().height / 2
-));
+window.addEventListener('pointerleave', () => {
+  const activeLogo = welcomeScreen.isConnected && !welcomeScreen.classList.contains('is-leaving')
+    ? welcomeLogoMark
+    : logoMark;
+  const bounds = activeLogo.getBoundingClientRect();
+  movePupilsToward(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+});
 
 refresh();
   </script>
-<!-- ================= MULAI KODE FIREBASE ================= -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import {
-    getAuth,
-    onAuthStateChanged,
-    signOut,
-    GoogleAuthProvider,
-    signInWithRedirect,
-    getRedirectResult
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAPz28P3tteMoXY9sqD9sHrMdLwwSKcIzo",
-    authDomain: "indcalcu.firebaseapp.com",
-    projectId: "indcalcu",
-    storageBucket: "indcalcu.firebasestorage.app",
-    messagingSenderId: "555372021534",
-    appId: "1:555372021534:web:4d90f00dc19daa255e2b0f",
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const googleLoginButton = document.getElementById('googleLoginButton');
-  const loginMessage = document.getElementById('loginMessage');
-
-  window.firebaseApp = {
-    auth,
-    db,
-    logout: () => signOut(auth),
-    cekStatusLogin: (callback) => onAuthStateChanged(auth, callback),
-    tambahData: (namaKoleksi, data) => addDoc(collection(db, namaKoleksi), data),
-    ambilSemuaData: (namaKoleksi) => getDocs(collection(db, namaKoleksi)),
-    masukGoogle: () => signInWithRedirect(auth, new GoogleAuthProvider())
-  };
-
-  function showAuthError(error) {
-    const messages = {
-      'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.',
-      'auth/popup-closed-by-user': 'Jendela login Google ditutup sebelum selesai.',
-      'auth/popup-blocked': 'Popup login diblokir browser. Izinkan popup lalu coba lagi.',
-      'auth/unauthorized-domain': `Domain "${location.hostname}" belum ditambahkan di Firebase Authorized domains.`
-    };
-    loginMessage.textContent = messages[error.code] || `Tidak dapat memproses akun (${error.code || 'kesalahan'}).`;
-    loginMessage.hidden = false;
-  }
-
-  googleLoginButton.addEventListener('click', async () => {
-    loginMessage.hidden = true;
-    googleLoginButton.disabled = true;
-    try {
-      await signInWithRedirect(auth, new GoogleAuthProvider());
-    } catch (error) {
-      showAuthError(error);
-      googleLoginButton.disabled = false;
-    }
-  });
-
-  function showLampIntroAfterLogin() {
-    loginMessage.hidden = true;
-    lampIntro.classList.remove('is-on', 'is-leaving');
-    lampLoading.setAttribute('aria-hidden', 'true');
-    lampPull.disabled = false;
-    document.body.classList.add('intro-active');
-    pageShell.setAttribute('aria-hidden', 'true');
-    authScreen.classList.add('is-leaving');
-    window.setTimeout(() => document.body.classList.remove('auth-active'), 450);
-  }
-
-  onAuthStateChanged(auth, (user) => {
-    if (user) showLampIntroAfterLogin();
-  });
-
-  getRedirectResult(auth).catch(showAuthError);
-</script>
-<!-- ================= AKHIR KODE FIREBASE ================= -->
 </body>
 </html>
