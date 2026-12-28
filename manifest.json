@@ -1,0 +1,15 @@
+{
+  "name": "INDcalcu",
+  "short_name": "INDcalcu",
+  "start_url": "/INDcalcu/",
+  "display": "standalone",
+  "background_color": "#17263d",
+  "theme_color": "#17263d",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
